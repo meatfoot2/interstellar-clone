@@ -1,4 +1,4 @@
-from js import document, window, Math, btoa, encodeURIComponent, navigator, HTMLElement
+from js import document, window, Math, btoa, encodeURIComponent, navigator
 from pyodide.ffi import create_proxy
 
 canvas = document.getElementById("starfield")
@@ -265,7 +265,8 @@ def on_load_more(_event):
 def on_games_click(event):
     global last_generated_url
     target = event.target
-    if not isinstance(target, HTMLElement):
+
+    if not getattr(target, "dataset", None):
         return
 
     game_url = target.dataset.gameUrl
