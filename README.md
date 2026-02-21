@@ -43,3 +43,30 @@ cd /workspace/interstellar-clone && node server.js
 
 - Some hosts block embedding in iframes (`Open about:blank mode`), so use **Launch** for better compatibility.
 - Some game platforms may still block proxied traffic depending on CSP, anti-bot, and origin checks.
+
+## Put this on GitHub (so you can download it anywhere)
+
+From `/workspace/interstellar-clone`, run:
+
+```bash
+git init
+git add .
+git commit -m "Initial interstellar proxy site"
+```
+
+Create a new empty GitHub repo, then connect and push:
+
+```bash
+git branch -M main
+git remote add origin https://github.com/<your-username>/<your-repo>.git
+git push -u origin main
+```
+
+After that, you can get all files by either:
+
+- Clicking **Code → Download ZIP** on GitHub, or
+- Cloning:
+
+```bash
+git clone https://github.com/<your-username>/<your-repo>.git
+```
