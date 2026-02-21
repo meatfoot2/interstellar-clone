@@ -17,7 +17,7 @@ cd /workspace/interstellar-clone
 Then start the app:
 
 ```bash
-node server.js
+python3 server.py
 ```
 
 Open:
@@ -29,7 +29,7 @@ Then use the URL box or click a game card and press **Launch**.
 ### One-copy command (from any folder)
 
 ```bash
-cd /workspace/interstellar-clone && node server.js
+cd /workspace/interstellar-clone && python3 server.py
 ```
 
 ## What is implemented
