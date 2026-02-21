@@ -1,0 +1,342 @@
+:root {
+  --bg-0: #050816;
+  --bg-1: #0a122c;
+  --bg-2: #111f47;
+  --surface: rgba(10, 17, 38, 0.72);
+  --surface-strong: rgba(14, 24, 52, 0.88);
+  --line: rgba(162, 190, 255, 0.28);
+  --text: #edf3ff;
+  --muted: #9fb0d7;
+  --accent: #8ec5ff;
+  --accent-2: #7ef0d2;
+  --ok: #83ebb0;
+  --warn: #ffd089;
+  --shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 700px at 10% -10%, rgba(111, 160, 255, 0.24), transparent 70%),
+    radial-gradient(900px 600px at 90% -20%, rgba(126, 240, 210, 0.13), transparent 72%),
+    linear-gradient(160deg, var(--bg-2) 0%, var(--bg-1) 45%, var(--bg-0) 100%);
+  letter-spacing: 0.01em;
+}
+
+#starfield {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+.app-shell {
+  width: min(1160px, 94vw);
+  margin: clamp(1rem, 2.8vh, 2.4rem) auto;
+  padding: clamp(1rem, 2vw, 1.6rem);
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: linear-gradient(150deg, rgba(11, 18, 38, 0.88), rgba(7, 13, 30, 0.86));
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 25% 25%, #f3f8ff 0%, var(--accent) 70%);
+  box-shadow: 0 0 16px rgba(142, 197, 255, 0.9), 0 0 32px rgba(142, 197, 255, 0.45);
+}
+
+.logo-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.logo-subtitle {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.proxy-panel {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(130deg, rgba(21, 35, 72, 0.36), rgba(16, 27, 57, 0.15));
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.8vw, 2rem);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.proxy-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.8rem 0.95rem;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder {
+  color: #8ea3d1;
+}
+
+input:focus {
+  outline: none;
+  border-color: rgba(142, 197, 255, 0.85);
+  box-shadow: 0 0 0 3px rgba(142, 197, 255, 0.22);
+}
+
+.btn,
+.chip,
+.link-pill,
+.play-btn {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.72rem 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover,
+.chip:hover,
+.link-pill:hover,
+.play-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(142, 197, 255, 0.75);
+  box-shadow: 0 8px 22px rgba(6, 12, 28, 0.45);
+}
+
+.btn.primary {
+  color: #07112a;
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+.action-row {
+  margin-top: 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.result {
+  margin: 0.9rem 0 0;
+  color: #cedcff;
+  font-size: 0.94rem;
+}
+
+.cards {
+  margin-top: 0.95rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-strong);
+  padding: 1rem;
+}
+
+.card h2 {
+  margin: 0 0 0.65rem;
+  font-size: 1rem;
+}
+
+.quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.link-pill {
+  padding: 0.52rem 0.78rem;
+  font-size: 0.86rem;
+}
+
+.setting-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.setting-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.38rem 0;
+  color: var(--muted);
+}
+
+.setting-list strong {
+  color: #e3ecff;
+}
+
+.status {
+  margin: 0.35rem 0;
+  font-size: 0.91rem;
+}
+
+.status.ok {
+  color: var(--ok);
+}
+
+.status.warn {
+  color: var(--warn);
+}
+
+.games-section {
+  margin-top: 1rem;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, rgba(17, 29, 62, 0.45), rgba(10, 18, 40, 0.62));
+  padding: 1rem;
+}
+
+.games-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.games-header h2 {
+  margin: 0;
+}
+
+.games-count {
+  margin: 0;
+  color: #d6e4ff;
+  font-weight: 600;
+}
+
+.games-search {
+  margin-bottom: 0.85rem;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 0.68rem;
+}
+
+.game-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 0.75rem;
+  transition: transform 0.18s ease, border-color 0.2s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(142, 197, 255, 0.7);
+}
+
+.game-card h3 {
+  margin: 0;
+  font-size: 0.93rem;
+}
+
+.game-meta {
+  margin: 0.35rem 0 0.58rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.play-btn {
+  width: 100%;
+  padding: 0.54rem 0.6rem;
+  font-size: 0.82rem;
+}
+
+.games-actions {
+  margin-top: 0.85rem;
+  display: flex;
+  justify-content: center;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 920px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .header,
+  .games-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .proxy-form {
+    grid-template-columns: 1fr;
+  }
+
+  .app-shell {
+    width: min(1160px, 96vw);
+    padding: 0.9rem;
+  }
+}
