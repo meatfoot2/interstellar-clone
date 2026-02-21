@@ -34,7 +34,7 @@ cd /workspace/interstellar-clone && node server.js
 
 ## What is implemented
 
-- Static UI hosting (`index.html`, `styles.css`, `script.js`)
+- Static UI hosting (`index.html`, `styles.css`, `script.py`)
 - Proxy endpoint: `/service/<base64-url>`
 - Basic HTML link rewriting so subsequent links stay under `/service/*`
 - Game library with real Poki/CrazyGames links
