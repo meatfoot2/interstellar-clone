@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interstellar Proxy UI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <main class="app-shell">
+    <header class="header">
+      <div class="logo-wrap">
+        <span class="logo-dot" aria-hidden="true"></span>
+        <div>
+          <p class="logo-title">Interstellar</p>
+          <p class="logo-subtitle">Web Proxy Interface</p>
+        </div>
+      </div>
+      <button id="cloakToggle" class="chip" type="button" aria-pressed="false">Tab Cloak: Off</button>
+    </header>
+
+    <section class="proxy-panel">
+      <h1>Launch through proxy</h1>
+      <p class="muted">Enter a URL or search query to open in an Interstellar-style proxy session.</p>
+
+      <form id="proxyForm" class="proxy-form">
+        <label for="addressInput" class="sr-only">URL or search</label>
+        <input id="addressInput" name="address" type="text" placeholder="https://example.com or search..." autocomplete="off" />
+        <button type="submit" class="btn primary">Launch</button>
+      </form>
+
+      <div class="action-row">
+        <button id="openBlank" type="button" class="btn ghost">Open about:blank mode</button>
+        <button id="copyURL" type="button" class="btn ghost">Copy generated URL</button>
+      </div>
+
+      <p id="resultText" class="result" aria-live="polite">Waiting for input...</p>
+    </section>
+
+    <section class="cards">
+      <article class="card">
+        <h2>Quick Links</h2>
+        <div class="quick-links">
+          <button class="link-pill" data-target="https://google.com">Google</button>
+          <button class="link-pill" data-target="https://youtube.com">YouTube</button>
+          <button class="link-pill" data-target="https://github.com">GitHub</button>
+          <button class="link-pill" data-target="https://discord.com">Discord</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Proxy Settings</h2>
+        <ul class="setting-list">
+          <li><span>Engine</span><strong>Ultraviolet</strong></li>
+          <li><span>Transport</span><strong>Wisp</strong></li>
+          <li><span>Encoding</span><strong>XOR</strong></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Status</h2>
+        <p class="status ok">● Frontend + Backend Ready (when running node server.js)</p>
+        <p class="status warn">● Some sites may block iframe embedding / anti-proxy checks</p>
+      </article>
+    </section>
+
+    <section class="games-section">
+      <div class="games-header">
+        <div>
+          <h2>Game Library</h2>
+          <p class="muted">Browse real Poki and CrazyGames links and launch them through your proxy path.</p>
+        </div>
+        <p id="gamesCount" class="games-count">0 games</p>
+      </div>
+
+      <form id="gamesSearchForm" class="games-search" role="search">
+        <label for="gamesSearch" class="sr-only">Search games</label>
+        <input id="gamesSearch" type="search" placeholder="Search games by name or genre..." autocomplete="off" />
+      </form>
+
+      <div id="gamesGrid" class="games-grid" aria-live="polite"></div>
+
+      <div class="games-actions">
+        <button id="loadMoreGames" type="button" class="btn ghost">Load more games</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
